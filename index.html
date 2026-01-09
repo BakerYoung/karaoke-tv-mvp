@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭电视 K 歌 专业版 (MVP+)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="bg-overlay"></div>
+        
+        <!-- 顶部状态栏 -->
+        <header class="header">
+            <div class="brand">Manus KTV</div>
+            <div class="nav-info">
+                <span id="currentMode">正在播放</span>
+                <span class="divider">|</span>
+                <span id="clock">00:00</span>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- 左侧：点歌/列表面板 -->
+            <aside class="side-panel">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="library">曲库</button>
+                    <button class="tab-btn" data-tab="queue">已点 (<span id="queueCount">0</span>)</button>
+                </div>
+                
+                <div class="tab-content">
+                    <!-- 曲库面板 -->
+                    <div id="libraryTab" class="panel active">
+                        <div class="panel-actions">
+                            <label class="btn btn-sm" for="fileInput">导入本地歌曲</label>
+                            <input type="file" id="fileInput" multiple accept="audio/*" hidden>
+                        </div>
+                        <ul class="song-list" id="libraryList">
+                            <li class="empty-msg">暂无歌曲，请导入本地 MP3</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 已点面板 -->
+                    <div id="queueTab" class="panel">
+                        <ul class="song-list" id="queueList">
+                            <li class="empty-msg">还没有点歌哦</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 右侧：播放与歌词 -->
+            <section class="player-section">
+                <main class="lyric-container" id="lyricContainer">
+                    <div class="lyric-wrapper" id="lyricWrapper">
+                        <div class="lyric-placeholder">准备好开启你的演唱了吗？</div>
+                    </div>
+                </main>
+
+                <!-- 播放控制区 -->
+                <footer class="controls">
+                    <div class="song-meta">
+                        <div class="song-detail">
+                            <h2 id="songName">等待点歌...</h2>
+                            <div class="visualizer-container">
+                                <canvas id="visualizer"></canvas>
+                            </div>
+                        </div>
+                        <div class="audio-modes">
+                            <button class="btn btn-mode active" id="btnModeBoth">立体声</button>
+                            <button class="btn btn-mode" id="btnModeAcc">伴唱</button>
+                            <button class="btn btn-mode" id="btnModeVoc">原唱</button>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <span class="time" id="currentTime">00:00</span>
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="time" id="duration">00:00</span>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn" id="btnPrev">上一首</button>
+                        <button class="btn btn-main" id="btnPlay">播放</button>
+                        <button class="btn" id="btnNext">下一首</button>
+                        <button class="btn" id="btnReplay">重唱</button>
+                    </div>
+                </footer>
+            </section>
+        </div>
+
+        <!-- 隐藏的音频元素 -->
+        <audio id="audioPlayer" crossorigin="anonymous"></audio>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
